@@ -1080,40 +1080,36 @@ async function renderCuratedArchiveHome() {
     }
 
     await Promise.all(shelves.map(async function(shelfConfig) {
-        let items = cachedShelves[shelfConfig.query];
-        if (!Array.isArray(items)) {
-        const params = new URLSearchParams({
-            part: "snippet",
-            type: "video",
-            q: shelfConfig.query,
-            maxResults: String(shelfConfig.count),
-            order: "date",
-            publishedBefore: publishedBefore,
-            safeSearch: "moderate",
-            key: apiKey
-        });
         try {
-            const response = await fetch("https://www.googleapis.com/youtube/v3/search?" + params.toString());
-            const payload = await response.json();
-            if (!response.ok) {
-                throw new Error(payload.error && payload.error.message ? payload.error.message : "YouTube API request failed (" + response.status + ")");
+            let items = cachedShelves[shelfConfig.query];
+            if (!Array.isArray(items)) {
+                const params = new URLSearchParams({
+                    part: "snippet",
+                    type: "video",
+                    q: shelfConfig.query,
+                    maxResults: String(shelfConfig.count),
+                    order: "date",
+                    publishedBefore: publishedBefore,
+                    safeSearch: "moderate",
+                    key: apiKey
+                });
+                const response = await fetch("https://www.googleapis.com/youtube/v3/search?" + params.toString());
+                const payload = await response.json();
+                if (!response.ok) {
+                    throw new Error(payload.error && payload.error.message ? payload.error.message : "YouTube API request failed (" + response.status + ")");
+                }
+                items = (payload.items || []).filter(function(item) {
+                    const publishedAt = item.snippet && item.snippet.publishedAt;
+                    return item.id && item.id.videoId && publishedAt && new Date(publishedAt) < cutoff;
+                });
+                cachedShelves[shelfConfig.query] = items;
+                try {
+                    localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), shelves: cachedShelves }));
+                } catch (cacheWriteError) {
+                    console.warn("Could not save curated feed cache", cacheWriteError);
+                }
             }
-            items = (payload.items || []).filter(function(item) {
-                const publishedAt = item.snippet && item.snippet.publishedAt;
-                return item.id && item.id.videoId && publishedAt && new Date(publishedAt) < cutoff;
-            });
-            cachedShelves[shelfConfig.query] = items;
-            try {
-                localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), shelves: cachedShelves }));
-            } catch (cacheWriteError) {
-                console.warn("Could not save curated feed cache", cacheWriteError);
-            }
-        }
-        } catch (error) {
-            console.error("Curated shelf failed: " + shelfConfig.title, error);
-            items = cachedShelves[shelfConfig.query];
-        }
-        if (!Array.isArray(items) || !items.length) return;
+            if (!Array.isArray(items) || !items.length) return;
 
             const shelf = document.createElement("div");
             shelf.classList.add("shelf");
@@ -1158,6 +1154,37 @@ async function renderCuratedArchiveHome() {
                 );
             });
             successfulShelves++;
+        } catch (error) {
+            console.error("Curated shelf failed: " + shelfConfig.title, error);
+            const fallbackItems = cachedShelves[shelfConfig.query];
+            if (Array.isArray(fallbackItems) && fallbackItems.length) {
+                // A stale cached shelf is still preferable to an empty homepage.
+                const shelf = document.createElement("div");
+                shelf.classList.add("shelf");
+                const shelfHeader = document.createElement("div");
+                shelfHeader.classList.add("shelf-header");
+                const titleBar = document.createElement("div");
+                titleBar.classList.add("shelf-title-bar");
+                const heading = document.createElement("h3");
+                heading.textContent = shelfConfig.title + " (saved)";
+                titleBar.appendChild(heading);
+                shelfHeader.appendChild(titleBar);
+                const verticalList = document.createElement("div");
+                verticalList.classList.add("vertical-list");
+                shelf.appendChild(shelfHeader);
+                shelf.appendChild(verticalList);
+                list.appendChild(shelf);
+                fallbackItems.forEach(function(item) {
+                    const videoId = item.id && item.id.videoId;
+                    if (!videoId || seenVideoIds.has(videoId)) return;
+                    seenVideoIds.add(videoId);
+                    const snippet = item.snippet || {};
+                    const thumb = snippet.thumbnails && (snippet.thumbnails.high || snippet.thumbnails.medium || snippet.thumbnails.default);
+                    renderCompactMediaItem(verticalList, "shelf", videoId, thumb ? thumb.url : "", "", snippet.title || "Untitled video", snippet.channelTitle || "", snippet.channelId || "", snippet.publishedAt ? new Date(snippet.publishedAt).toLocaleDateString() : "", "", "video");
+                });
+                successfulShelves++;
+            }
+        }
     }));
 
     if (spinner) spinner.setAttribute("hidden", "");

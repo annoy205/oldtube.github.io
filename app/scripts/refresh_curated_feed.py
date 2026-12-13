@@ -13,16 +13,16 @@ if not API_KEY:
 
 CUTOFF = "2019-12-31T00:00:00Z"
 SHELVES = [
-    {"title": "Roblox with DenisDaily", "query": "DenisDaily Roblox", "count": 10},
-    {"title": "Roblox with GamingWithKev", "query": "GamingWithKev Roblox", "count": 10},
-    {"title": "MrBeast", "query": "MrBeast challenge", "count": 10},
-    {"title": "MrBeast Christmas", "query": "MrBeast Christmas", "count": 10},
-    {"title": "Minecraft", "query": "Minecraft gameplay", "count": 10},
-    {"title": "Minecraft vs. Real Life", "query": "Minecraft vs real life", "count": 10},
-    {"title": "Family Experiments & Hamster Mazes", "query": "family experiments hamster maze giant experiment", "count": 10},
-    {"title": "Coke and Mentos Experiments", "query": "Coke and Mentos giant experiment", "count": 10},
-    {"title": "Gaming Songs & Animations", "query": "FNAF Hello Neighbor Minecraft gaming song animation", "count": 10},
-    {"title": "Christmas Gaming", "query": "Christmas gaming Roblox Minecraft 2019", "count": 10},
+    {"title": "Roblox with DenisDaily", "query": "DenisDaily Roblox", "count": 50},
+    {"title": "Roblox with GamingWithKev", "query": "GamingWithKev Roblox", "count": 50},
+    {"title": "MrBeast", "query": "MrBeast challenge", "count": 50},
+    {"title": "MrBeast Christmas", "query": "MrBeast Christmas", "count": 50},
+    {"title": "Minecraft", "query": "Minecraft gameplay", "count": 50},
+    {"title": "Minecraft vs. Real Life", "query": "Minecraft vs real life", "count": 50},
+    {"title": "Family Experiments & Hamster Mazes", "query": "family experiments hamster maze giant experiment", "count": 50},
+    {"title": "Coke and Mentos Experiments", "query": "Coke and Mentos giant experiment", "count": 50},
+    {"title": "Gaming Songs & Animations", "query": "FNAF Hello Neighbor Minecraft gaming song animation", "count": 50},
+    {"title": "Christmas Gaming", "query": "Christmas gaming Roblox Minecraft 2019", "count": 50},
 ]
 
 def search_videos(query, count):

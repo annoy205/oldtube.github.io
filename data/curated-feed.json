@@ -2190,28 +2190,6 @@
             }
           }
         }
-      },
-      {
-        "id": {
-          "videoId": "67p-Od-24uE"
-        },
-        "snippet": {
-          "publishedAt": "2017-07-01T12:00:00Z",
-          "title": "Hamster Lego Obstacle Course",
-          "channelTitle": "The Secret Life of my Hamster",
-          "channelId": "UC9gPwVGWqT8xkArzQ2PB0jA",
-          "thumbnails": {
-            "default": {
-              "url": "https://i.ytimg.com/vi/67p-Od-24uE/default.jpg"
-            },
-            "medium": {
-              "url": "https://i.ytimg.com/vi/67p-Od-24uE/mqdefault.jpg"
-            },
-            "high": {
-              "url": "https://i.ytimg.com/vi/67p-Od-24uE/hqdefault.jpg"
-            }
-          }
-        }
       }
     ],
     "Coke and Mentos giant experiment": [

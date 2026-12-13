@@ -4026,6 +4026,142 @@
           }
         }
       }
+    ],
+    "Hello Neighbor gameplay": [
+      {
+        "id": {
+          "videoId": "Tm-uAFGOAm8"
+        },
+        "snippet": {
+          "publishedAt": "2017-05-05T12:00:00Z",
+          "title": "HELLO NEIGHBOR ALPHA 4! Simon Says Game? (Pt 1)",
+          "channelTitle": "FGTeeV",
+          "channelId": "UCm9g5S7b3Zb5W9W6z6X2p0A",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/Tm-uAFGOAm8/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/Tm-uAFGOAm8/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/Tm-uAFGOAm8/hqdefault.jpg"
+            }
+          }
+        }
+      }
+    ],
+    "Hello Neighbor modded gameplay": [
+      {
+        "id": {
+          "videoId": "DexyLK_8504"
+        },
+        "snippet": {
+          "publishedAt": "2018-03-14T12:00:00Z",
+          "title": "The Neighbor BUYS A SKYSCRAPER!!! | Hello Neighbor (Mods)",
+          "channelTitle": "dakblake",
+          "channelId": "UCG1acfc735_BPZMEZjuW1Jg",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/DexyLK_8504/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/DexyLK_8504/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/DexyLK_8504/hqdefault.jpg"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "videoId": "LXKn1Lzp26w"
+        },
+        "snippet": {
+          "publishedAt": "2019-01-14T12:00:00Z",
+          "title": "MY NEIGHBOR'S NEW SECRET! | Hello Neighbor Mods",
+          "channelTitle": "Furious Jumper",
+          "channelId": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/LXKn1Lzp26w/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/LXKn1Lzp26w/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/LXKn1Lzp26w/hqdefault.jpg"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "videoId": "bdt5Oqodzuc"
+        },
+        "snippet": {
+          "publishedAt": "2019-05-14T12:00:00Z",
+          "title": "Hello Neighbor IN A BUSY CITY!!! | Hello Neighbor Gameplay (Mods)",
+          "channelTitle": "dakblake",
+          "channelId": "UCG1acfc735_BPZMEZjuW1Jg",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/bdt5Oqodzuc/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/bdt5Oqodzuc/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/bdt5Oqodzuc/hqdefault.jpg"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "videoId": "jk7eoyavLpk"
+        },
+        "snippet": {
+          "publishedAt": "2019-05-30T12:00:00Z",
+          "title": "FIGHTING WITH THE NEIGHBOR!!! | Hello Neighbor Gameplay + Animations (Mods)",
+          "channelTitle": "dakblake",
+          "channelId": "UCG1acfc735_BPZMEZjuW1Jg",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/jk7eoyavLpk/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/jk7eoyavLpk/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/jk7eoyavLpk/hqdefault.jpg"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "videoId": "1puILnO-le4"
+        },
+        "snippet": {
+          "publishedAt": "2019-08-20T12:00:00Z",
+          "title": "HELLO NEIGHBOR ABANDONED MOD GAMEPLAY WALKTHROUGH (PART 1)",
+          "channelTitle": "Gaming with ACK",
+          "channelId": "UCPW1L32EDQzcUmwMzq0sSiQ",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/1puILnO-le4/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/1puILnO-le4/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/1puILnO-le4/hqdefault.jpg"
+            }
+          }
+        }
+      }
     ]
   }
 }

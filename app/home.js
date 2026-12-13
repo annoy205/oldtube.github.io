@@ -1070,10 +1070,12 @@ async function renderCuratedArchiveHome() {
     const cacheKey = "YTM15_CURATED_HOME_CACHE_V1";
     const cacheTtlMs = 24 * 60 * 60 * 1000;
     let cachedShelves = {};
+    let fallbackCachedShelves = {};
     try {
         const saved = JSON.parse(localStorage.getItem(cacheKey) || "null");
-        if (saved && saved.shelves && Date.now() - saved.savedAt < cacheTtlMs) {
-            cachedShelves = saved.shelves;
+        if (saved && saved.shelves) {
+            fallbackCachedShelves = saved.shelves;
+            if (Date.now() - saved.savedAt < cacheTtlMs) cachedShelves = saved.shelves;
         }
     } catch (cacheError) {
         console.warn("Could not read curated feed cache", cacheError);
@@ -1156,7 +1158,7 @@ async function renderCuratedArchiveHome() {
             successfulShelves++;
         } catch (error) {
             console.error("Curated shelf failed: " + shelfConfig.title, error);
-            const fallbackItems = cachedShelves[shelfConfig.query];
+            const fallbackItems = cachedShelves[shelfConfig.query] || fallbackCachedShelves[shelfConfig.query];
             if (Array.isArray(fallbackItems) && fallbackItems.length) {
                 // A stale cached shelf is still preferable to an empty homepage.
                 const shelf = document.createElement("div");

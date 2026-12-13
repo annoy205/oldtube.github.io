@@ -1013,7 +1013,13 @@ async function renderCuratedArchiveHome() {
         { title: "Family Experiments & Hamster Mazes", query: "family experiments hamster maze giant experiment" },
         { title: "Coke and Mentos Experiments", query: "Coke and Mentos giant experiment" },
         { title: "Gaming Songs & Animations", query: "FNAF Hello Neighbor Minecraft gaming song animation" },
-        { title: "Christmas Gaming", query: "Christmas gaming Roblox Minecraft 2019" }
+        { title: "Christmas Gaming", query: "Christmas gaming Roblox Minecraft 2019" },
+        { title: "Family Vloggers & Kids", query: "Family vloggers and kids" },
+        { title: "More Roblox Gameplay", query: "Other Roblox gameplay" },
+        { title: "Hello Neighbor", query: "Hello Neighbor gameplay" },
+        { title: "Hello Neighbor Mods", query: "Hello Neighbor modded gameplay" },
+        { title: "American Football Highlights", query: "American football highlights" },
+        { title: "Minecraft Memes & Funny Gaming", query: "Minecraft memes and funny gaming" }
     ];
 
     const page = document.createElement("page");

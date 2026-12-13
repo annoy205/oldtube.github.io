@@ -529,13 +529,6 @@ function renderData() {
 
     eventListenFunc();
 
-    // Curated archive feed: replace the default Invidious homepage request.
-    const currentHomeRoute = window.location.hash.split("/").join(",").split("?").join(",").split(",").slice(1, 2)[0];
-    if (currentHomeRoute === "" || currentHomeRoute === undefined) {
-        renderCuratedArchiveHome();
-        return;
-    }
-
 	// This makes the library work offline if the invidious instance is down and also unintentionally makes switching tabs fast not start overlapping requests and page loads
     if (
         window.location.hash.split("/").join(',').split("?").join(',').split(',').slice(1, 2)[0] == "popular" ||
@@ -553,6 +546,10 @@ function renderData() {
     /* const data = await fetchData();
 
     console.log(data); */
+
+    // Replace the broken default Invidious homepage request with the curated archive feed.
+    renderCuratedArchiveHome();
+    return;
 
     const getHomeData3 = new XMLHttpRequest();
 

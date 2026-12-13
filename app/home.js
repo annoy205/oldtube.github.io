@@ -528,6 +528,7 @@ function renderData() {
     };
 
     eventListenFunc();
+
 	// This makes the library work offline if the invidious instance is down and also unintentionally makes switching tabs fast not start overlapping requests and page loads
     if (
         window.location.hash.split("/").join(',').split("?").join(',').split(',').slice(1, 2)[0] == "popular" ||
@@ -545,6 +546,10 @@ function renderData() {
     /* const data = await fetchData();
 
     console.log(data); */
+
+    // Replace the broken default Invidious homepage request with the curated archive feed.
+    renderCuratedArchiveHome();
+    return;
 
     const getHomeData3 = new XMLHttpRequest();
 
@@ -981,4 +986,154 @@ function blankLibraryPage() {
             item.classList.add('card');
         });
     }
+}
+
+
+/*
+ * Curated 2019-and-earlier homepage.
+ * Uses YouTube Data API v3 search.list. The API key is entered by the user
+ * and stored only in this browser's localStorage; restrict it by HTTP referrer
+ * and to YouTube Data API v3 in Google Cloud Console.
+ */
+async function renderCuratedArchiveHome() {
+    const pageCont = document.querySelector(".page-container");
+    const spinner = document.querySelector(".spinner-container.full-height");
+    const headerTitle = document.querySelector(".header-title");
+    const headerBar = document.querySelector("ytm15-header-bar");
+    if (pageCont) pageCont.innerHTML = "";
+    if (spinner) spinner.removeAttribute("hidden");
+
+    const shelves = [
+        { title: "Roblox with DenisDaily", query: "DenisDaily Roblox" },
+        { title: "Roblox with GamingWithKev", query: "GamingWithKev Roblox" },
+        { title: "MrBeast", query: "MrBeast challenge" },
+        { title: "MrBeast Christmas", query: "MrBeast Christmas" },
+        { title: "Minecraft", query: "Minecraft gameplay" },
+        { title: "Minecraft vs. Real Life", query: "Minecraft vs real life" },
+        { title: "Family Experiments & Hamster Mazes", query: "family experiments hamster maze giant experiment" },
+        { title: "Coke and Mentos Experiments", query: "Coke and Mentos giant experiment" },
+        { title: "Gaming Songs & Animations", query: "FNAF Hello Neighbor Minecraft gaming song animation" },
+        { title: "Christmas Gaming", query: "Christmas gaming Roblox Minecraft 2019" }
+    ];
+
+    const page = document.createElement("page");
+    page.classList.add("home");
+    const tabContainer = document.createElement("div");
+    tabContainer.classList.add("tabs-content-container");
+    const tabContent = document.createElement("div");
+    tabContent.classList.add("tab-content");
+    tabContent.setAttribute("tab-identifier", "What_to_watch");
+    const section = document.createElement("div");
+    section.classList.add("section-list");
+    const list = document.createElement("div");
+    list.classList.add("lazy-list");
+    section.appendChild(list);
+    page.appendChild(tabContainer);
+    tabContainer.appendChild(tabContent);
+    tabContent.appendChild(section);
+    if (pageCont) pageCont.appendChild(page);
+
+    if (headerTitle) {
+        headerTitle.setAttribute("aria-label", Home_text_string);
+        headerTitle.textContent = YouTube_Header_text_string || Home_text_string;
+    }
+    if (headerBar && WEB_ENABLE_PIVOT_BAR_expflag !== "true") {
+        const tabBar = document.querySelector(".tab-bar");
+        if (tabBar) {
+            tabBar.removeAttribute("hidden");
+            tabBar.setAttribute("isChannel", "false");
+            headerBar.classList.add("has-tab-bar");
+        }
+    }
+    const titleElement = document.querySelector("title");
+    if (titleElement) titleElement.textContent = (Home_text_string || "Home") + " - 2015YouTube";
+
+    let feed;
+    try {
+        const response = await fetch("./data/curated-feed.json?updated=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("Shared feed returned HTTP " + response.status);
+        feed = await response.json();
+        if (!feed || !feed.shelves) throw new Error("The shared feed file is empty or invalid.");
+    } catch (error) {
+        console.error("Could not load the shared OldTube feed", error);
+        if (spinner) spinner.setAttribute("hidden", "");
+        showCuratedHomeError("The shared video feed has not been published yet. The feed updater needs a YouTube API key configured in the GitHub repository secrets. Please try again after the updater runs.");
+        return;
+    }
+
+    const seenVideoIds = new Set();
+    let successfulShelves = 0;
+    shelves.forEach(function(shelfConfig) {
+        const items = feed.shelves[shelfConfig.query];
+        if (!Array.isArray(items) || !items.length) return;
+
+        const shelf = document.createElement("div");
+        shelf.classList.add("shelf");
+        if (APP_DEMATERIALIZE_UI_expflag == "true") shelf.classList.add("card");
+        const shelfHeader = document.createElement("div");
+        shelfHeader.classList.add("shelf-header");
+        const endpoint = document.createElement("a");
+        endpoint.classList.add("shelf-header-endpoint");
+        endpoint.href = "#/results?query=" + encodeURIComponent(shelfConfig.query);
+        const titleBar = document.createElement("div");
+        titleBar.classList.add("shelf-title-bar");
+        const heading = document.createElement("h3");
+        heading.textContent = shelfConfig.title;
+        titleBar.appendChild(heading);
+        endpoint.appendChild(titleBar);
+        shelfHeader.appendChild(endpoint);
+        const verticalList = document.createElement("div");
+        verticalList.classList.add("vertical-list");
+        shelf.appendChild(shelfHeader);
+        shelf.appendChild(verticalList);
+        list.appendChild(shelf);
+
+        items.forEach(function(item) {
+            const videoId = item.id && item.id.videoId;
+            if (!videoId || seenVideoIds.has(videoId)) return;
+            const snippet = item.snippet || {};
+            if (!snippet.publishedAt || new Date(snippet.publishedAt) >= new Date("2019-12-31T00:00:00Z")) return;
+            seenVideoIds.add(videoId);
+            const thumb = snippet.thumbnails && (snippet.thumbnails.high || snippet.thumbnails.medium || snippet.thumbnails.default);
+            const publishedText = snippet.publishedAt ? new Date(snippet.publishedAt).toLocaleDateString() : "";
+            renderCompactMediaItem(
+                verticalList,
+                "shelf",
+                videoId,
+                thumb ? thumb.url : "",
+                "",
+                snippet.title || "Untitled video",
+                snippet.channelTitle || "",
+                snippet.channelId || "",
+                publishedText,
+                "",
+                "video"
+            );
+        });
+        successfulShelves++;
+    });
+
+    if (spinner) spinner.setAttribute("hidden", "");
+    if (!successfulShelves) {
+        showCuratedHomeError("The shared feed is currently empty. Check that the GitHub Actions feed updater has completed successfully.");
+    }
+}
+
+function showCuratedHomeError(message) {
+    const pageCont = document.querySelector(".page-container");
+    const error = document.createElement("div");
+    error.classList.add("error-container");
+    const content = document.createElement("div");
+    content.classList.add("error-content");
+    const text = document.createElement("span");
+    text.classList.add("error-text");
+    text.textContent = message;
+    content.appendChild(text);
+    error.appendChild(content);
+    const retry = document.createElement("button");
+    retry.classList.add("material-button");
+    retry.textContent = "Retry";
+    retry.onclick = function() { renderCuratedArchiveHome(); };
+    error.appendChild(retry);
+    if (pageCont) pageCont.appendChild(error);
 }

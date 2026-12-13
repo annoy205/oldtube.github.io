@@ -995,7 +995,7 @@ function blankLibraryPage() {
  * and stored only in this browser's localStorage; restrict it by HTTP referrer
  * and to YouTube Data API v3 in Google Cloud Console.
  */
-async function renderCuratedArchiveHome() {
+async async function renderCuratedArchiveHome() {
     const pageCont = document.querySelector(".page-container");
     const spinner = document.querySelector(".spinner-container.full-height");
     const headerTitle = document.querySelector(".header-title");

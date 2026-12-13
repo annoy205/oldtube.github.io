@@ -4049,6 +4049,72 @@
             }
           }
         }
+      },
+      {
+        "id": {
+          "videoId": "lx9NHvRHlTI"
+        },
+        "snippet": {
+          "publishedAt": "2018-10-25T12:00:00Z",
+          "title": "OLDEST VERSION OF HELLO NEIGHBOR!!! (SUPER BROKEN) | Hello Neighbor Gameplay",
+          "channelTitle": "dakblake",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/lx9NHvRHlTI/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/lx9NHvRHlTI/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/lx9NHvRHlTI/hqdefault.jpg"
+            }
+          },
+          "channelId": "UCG1acfc735_BPZMEZjuW1Jg"
+        }
+      },
+      {
+        "id": {
+          "videoId": "j5nQ48ctg4g"
+        },
+        "snippet": {
+          "publishedAt": "2019-03-08T12:00:00Z",
+          "title": "HELLO NEIGHBOR ALPHA 2 GAMEPLAY WALKTHROUGH",
+          "channelTitle": "Gaming with ACK",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/j5nQ48ctg4g/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/j5nQ48ctg4g/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/j5nQ48ctg4g/hqdefault.jpg"
+            }
+          },
+          "channelId": "UCPW1L32EDQzcUmwMzq0sSiQ"
+        }
+      },
+      {
+        "id": {
+          "videoId": "wKotlrngnoQ"
+        },
+        "snippet": {
+          "publishedAt": "2017-12-09T12:00:00Z",
+          "title": "IT'S FINALLY OUT | Hello Neighbor (Full Release) #1",
+          "channelTitle": "jacksepticeye",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/wKotlrngnoQ/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/wKotlrngnoQ/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/wKotlrngnoQ/hqdefault.jpg"
+            }
+          },
+          "channelId": "UCYzPX9xC3F1Q7z9yJf3s8xA"
+        }
       }
     ],
     "Hello Neighbor modded gameplay": [
@@ -4160,6 +4226,117 @@
               "url": "https://i.ytimg.com/vi/1puILnO-le4/hqdefault.jpg"
             }
           }
+        }
+      },
+      {
+        "id": {
+          "videoId": "xlhr7Jc_VS0"
+        },
+        "snippet": {
+          "publishedAt": "2018-10-10T12:00:00Z",
+          "title": "The Neighbor Is BACK AND IN A GIANT NEW HOUSE!!! | Hello Neighbor Gameplay (Mods)",
+          "channelTitle": "dakblake",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/xlhr7Jc_VS0/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/xlhr7Jc_VS0/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/xlhr7Jc_VS0/hqdefault.jpg"
+            }
+          },
+          "channelId": "UCG1acfc735_BPZMEZjuW1Jg"
+        }
+      }
+    ],
+    "American football highlights": [
+      {
+        "id": {
+          "videoId": "Qrg8IV49ZSc"
+        },
+        "snippet": {
+          "publishedAt": "2019-05-16T12:00:00Z",
+          "title": "Top 10 wildest plays of 2018 college football season | ESPN",
+          "channelTitle": "ESPN College Football",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/Qrg8IV49ZSc/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/Qrg8IV49ZSc/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/Qrg8IV49ZSc/hqdefault.jpg"
+            }
+          },
+          "channelId": "UCzRWWsFjqHk1an4OnVPsl9g"
+        }
+      },
+      {
+        "id": {
+          "videoId": "ZDjzJeWjfNA"
+        },
+        "snippet": {
+          "publishedAt": "2013-11-30T12:00:00Z",
+          "title": "Football Highlights 2013: Auburn vs. Alabama, Kick Six",
+          "channelTitle": "AuburnTigers",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/ZDjzJeWjfNA/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/ZDjzJeWjfNA/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/ZDjzJeWjfNA/hqdefault.jpg"
+            }
+          },
+          "channelId": "UCMM3S3gILhMLOaJMPIdQEkA"
+        }
+      },
+      {
+        "id": {
+          "videoId": "1dwOGfPRn8g"
+        },
+        "snippet": {
+          "publishedAt": "2018-05-14T12:00:00Z",
+          "title": "Top 100 Plays of the 2017 College Football Season",
+          "channelTitle": "Harris Highlights",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/1dwOGfPRn8g/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/1dwOGfPRn8g/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/1dwOGfPRn8g/hqdefault.jpg"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "videoId": "ip5hzV9z7hQ"
+        },
+        "snippet": {
+          "publishedAt": "2019-04-25T12:00:00Z",
+          "title": "Kyler Murray's Top 5 Plays From 2018 | FOX COLLEGE FOOTBALL HIGHLIGHTS",
+          "channelTitle": "FOX Sports",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/ip5hzV9z7hQ/default.jpg"
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/ip5hzV9z7hQ/mqdefault.jpg"
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/ip5hzV9z7hQ/hqdefault.jpg"
+            }
+          },
+          "channelId": "UC8C9j7QJ4aKq2QfYw2gX6WQ"
         }
       }
     ]
